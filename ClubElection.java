@@ -8,52 +8,49 @@ import java.util.Scanner;
  * Purpose: Club Election Programme
  * Student Name:
  * Student Number: 
- * Date: Nov 2023
+ * Date: Nov 2026
  */
 
 public class ClubElection {
-    
     public static void main(String[] args) {
-        
-        //Declare and initialise variables
-              
         Scanner scanner = new Scanner(System.in);
-        
 
-        // Get the number of candidates
-        System.out.println("Enter the number of candidates:");
+        System.out.println("Enter the number of candidates");
         int numCandidates = scanner.nextInt();
         scanner.nextLine(); 
 
-        // Initialize variables to store information about the candidate
-        // with the highest votes
-        String winningCandidate = "";
-        int maxVotes = -1;
+        String winnerName = "";
+        int highestVotes = -1;
+        boolean isTie = false; // Tracks whether there is currently a tie
 
-        // Iterate through each candidate to collect their name and votes
         for (int i = 1; i <= numCandidates; i++) {
-            System.out.println("Enter the name of Candidate " + i + ":");
-            String candidateName = scanner.nextLine();
+            System.out.println("Enter the name of candidate " + i);
+            String name = scanner.nextLine();
 
-            System.out.println("Enter the votes for candidate " +
-                    candidateName + ":");
-            int candidateVotes = scanner.nextInt();
+            System.out.println("Enter votes for " + name);
+            int votes = scanner.nextInt();
             scanner.nextLine(); 
 
-            // Update the information if the current candidate has more
-            // votes than the current maximum
-            if (candidateVotes > maxVotes) {
-                maxVotes = candidateVotes;
-                winningCandidate = candidateName;
-            } //end if
-        } //end for
+            if (votes > highestVotes) {
+                // New outright leader found: reset the name and tie flag
+                highestVotes = votes;
+                winnerName = name;
+                isTie = false; 
+            } else if (votes == highestVotes) {
+                // Tie found: append the new name to the existing winner(s)
+                winnerName = winnerName + " and " + name;
+                isTie = true;
+            }
+        }
 
-        // Display the candidate with the highest votes
-        System.out.println(winningCandidate + " had the highest number of"
-                + " votes with a total of: " + maxVotes +".");
+        // Adjust the final message depending on whether there was a tie
+        if (isTie) {
+            System.out.println("There was a tie between " + winnerName + " with " + highestVotes + " votes each");
+        } else {
+            System.out.println(winnerName + " had the highest number of votes with a total of " + highestVotes);
+        }
         
-        //Close the scanner object when input complete
         scanner.close();
-        
-    } //end main
-} //end class
+    }
+}
+
