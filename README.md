@@ -5,7 +5,7 @@
 
 ## Sample Lab Examples
 +[Club Election Example](ClubElection.java)
-+[Weather Station V1 Example](WeatherStationV1.java)
++[Weather Station V1 Example](WeathterStationV1.java)
 +[Weather Station V2 Example](WeatherStationV2.java)
 
 ## For Loop
