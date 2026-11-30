@@ -13,15 +13,19 @@ import java.util.Scanner;
 
 public class ClubElection {
     public static void main(String[] args) {
+        //Create a Scanner object
         Scanner scanner = new Scanner(System.in);
+        
+        //Declare and initialise variables 
+        String winnerName = "";
+        int highestVotes = -1;
+        boolean isTie = false; // Tracks whether there is currently a tie
 
+        
         System.out.println("Enter the number of candidates");
         int numCandidates = scanner.nextInt();
         scanner.nextLine(); 
 
-        String winnerName = "";
-        int highestVotes = -1;
-        boolean isTie = false; // Tracks whether there is currently a tie
 
         for (int i = 1; i <= numCandidates; i++) {
             System.out.println("Enter the name of candidate " + i);
